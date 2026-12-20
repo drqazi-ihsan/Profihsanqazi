@@ -497,3 +497,14 @@ footer#page-bottom > #contact #linkages .linkage-cards article:nth-child(3){orde
     overflow-wrap:anywhere;
   }
 }
+
+
+/* Center the Contact content within the existing blue footer. */
+footer#page-bottom > #contact > p.eyebrow,
+footer#page-bottom > #contact > p,
+footer#page-bottom > #contact > a{
+  display:block;
+  text-align:center;
+}
+footer#page-bottom > #contact > p.eyebrow{margin-left:auto;margin-right:auto}
+footer#page-bottom > #contact > p{margin-left:auto;margin-right:auto}
