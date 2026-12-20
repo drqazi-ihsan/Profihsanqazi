@@ -64,3 +64,17 @@
   .portrait{width:260px;height:350px;justify-self:center}
   .actions{flex-wrap:wrap}
 }
+
+
+/* News & Updates: independent academic opportunities centre */
+.news-updates .news-intro{max-width:780px;color:var(--muted);margin-bottom:30px}
+.news-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:34px 0 22px}
+.news-category{background:#fff;padding:24px;border-top:3px solid var(--gold);box-shadow:0 6px 24px #102b400c}
+.news-category-heading{display:flex;align-items:center;gap:13px;margin-bottom:12px}
+.news-category-heading .eyebrow{margin:0 0 4px}
+.news-category-heading h3{margin:0;font-size:18px;line-height:1.35}
+.news-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--pale);font-size:22px;flex:0 0 44px}
+.news-category>p{font-size:15px;line-height:1.65}
+.news-category .news-note{border-top:1px solid #e6ece8;padding-top:12px;color:var(--teal);font-size:13px}
+.news-disclaimer{font-size:13px;color:var(--muted);font-style:italic}
+@media(max-width:760px){.news-categories{grid-template-columns:1fr}.news-category{padding:21px}}
