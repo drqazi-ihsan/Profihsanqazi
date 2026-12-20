@@ -402,3 +402,19 @@ footer#page-bottom > #linkages .cards article h3 a{color:#fff}
 footer#page-bottom > #linkages .cards article h3 a:hover{color:#e4c78d}
 footer#page-bottom > #contact{padding-top:30px}
 @media(max-width:760px){footer#page-bottom > #contact{padding-top:26px}}
+
+
+/* Use the available footer width efficiently: Networks heading and links share one row. */
+footer#page-bottom > #linkages{padding-top:30px;padding-bottom:30px}
+footer#page-bottom > #linkages > .eyebrow{display:inline-block;vertical-align:middle;margin:0 34px 0 0}
+footer#page-bottom > #linkages .linkage-cards{display:inline-grid;vertical-align:middle;width:calc(100% - 140px);grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0}
+footer#page-bottom > #linkages .linkage-cards article{display:flex;align-items:center;justify-content:center;min-height:54px;padding:12px 16px;text-align:center}
+footer#page-bottom > #linkages .linkage-cards article h3{margin:0;font-size:15px}
+@media(max-width:760px){
+ footer#page-bottom > #linkages{padding-top:28px;padding-bottom:28px}
+ footer#page-bottom > #linkages > .eyebrow{display:block;margin:0 0 12px}
+ footer#page-bottom > #linkages .linkage-cards{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ footer#page-bottom > #linkages .linkage-cards article{min-height:48px;padding:10px 6px}
+ footer#page-bottom > #linkages .linkage-cards article h3{font-size:12px}
+}
+@media(max-width:380px){footer#page-bottom > #linkages .linkage-cards{grid-template-columns:1fr}}
