@@ -99,3 +99,10 @@
   .top nav .nav-group,.top nav .nav-contact{flex:0 0 auto}
   .top nav .hec-logo{margin-left:8px}
 }
+
+
+/* Keep the pointer path continuous from each navigation heading into its dropdown. */
+@media(min-width:761px){
+  .top .nav-group .dropdown{top:100% !important}
+  .top .nav-group{padding-bottom:0}
+}
