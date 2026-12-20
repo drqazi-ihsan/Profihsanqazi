@@ -357,3 +357,20 @@ html{scroll-behavior:smooth}
 .footer-nav a{font:700 13px Arial,sans-serif;letter-spacing:.3px;color:#fff;text-decoration:none}
 .footer-nav a:hover{color:#e4c78d}
 @media(max-width:760px){.footer-nav{gap:18px;padding:16px 8%}.footer-nav a{font-size:12px}}
+
+
+/* Simple stacked layout for the complete bottom sections */
+footer#page-bottom{padding:0;background:var(--paper);text-align:left}
+footer#page-bottom > .section,
+footer#page-bottom > .contact{display:block;width:100%;max-width:none;margin:0;padding:58px 12%}
+footer#page-bottom > #news-updates{background:var(--pale)}
+footer#page-bottom > #linkages{background:#fbfaf7}
+footer#page-bottom > #contact{background:var(--navy);color:#dce6e4}
+footer#page-bottom > #contact .eyebrow{color:#e4c78d}
+footer#page-bottom > #contact a{color:#e4c78d}
+footer#page-bottom > .footer-legal{padding:24px 64px 24px 24px;text-align:center;background:#0b2030;color:#b8c8c5;font:12px Arial,sans-serif}
+@media(max-width:760px){
+  footer#page-bottom > .section,
+  footer#page-bottom > .contact{padding:48px 8%}
+  footer#page-bottom > .footer-legal{padding:22px 60px 22px 18px}
+}
