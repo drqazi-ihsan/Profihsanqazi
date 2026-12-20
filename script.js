@@ -1,31 +1,57 @@
-
 document.getElementById('year').textContent=new Date().getFullYear();
 
-// Desktop: open a navigation dropdown as soon as the pointer enters it;
-// close it as soon as the pointer leaves. No click is needed.
-const navGroups = document.querySelectorAll('.top nav details.nav-group');
+// Desktop: keep a dropdown open while the pointer is anywhere inside the
+// navigation band, including while moving from its heading into the list.
+const nav = document.querySelector('.top nav');
+const navGroups = nav ? nav.querySelectorAll('details.nav-group') : [];
 const hoverNavigation = window.matchMedia('(hover: hover) and (pointer: fine)');
-function enableHoverNavigation() {
+
+function closeNavigation(except = null) {
   navGroups.forEach((group) => {
-    group.addEventListener('pointerenter', () => {
-      if (hoverNavigation.matches) group.open = true;
-    });
-    group.addEventListener('pointerleave', () => {
-      if (hoverNavigation.matches) group.open = false;
-    });
-    group.addEventListener('focusin', () => { group.open = true; });
-    group.addEventListener('focusout', (event) => {
-      if (!group.contains(event.relatedTarget)) group.open = false;
-    });
-    const summary = group.querySelector('summary');
-    if (summary) {
-      summary.addEventListener('click', (event) => {
-        if (hoverNavigation.matches) {
-          event.preventDefault();
-          group.open = true;
-        }
-      });
-    }
+    if (group !== except) group.open = false;
   });
 }
-enableHoverNavigation();
+
+navGroups.forEach((group) => {
+  group.addEventListener('pointerenter', () => {
+    if (!hoverNavigation.matches) return;
+    closeNavigation(group);
+    group.open = true;
+  });
+
+  group.addEventListener('focusin', () => {
+    closeNavigation(group);
+    group.open = true;
+  });
+
+  group.addEventListener('focusout', (event) => {
+    if (!nav || !nav.contains(event.relatedTarget)) {
+      closeNavigation();
+    }
+  });
+
+  const summary = group.querySelector('summary');
+  if (summary) {
+    summary.addEventListener('click', (event) => {
+      if (hoverNavigation.matches) {
+        event.preventDefault();
+        group.open = true;
+      }
+      // On touch devices, leave the native <details> toggle in control.
+    });
+  }
+});
+
+// Do not close on leaving an individual heading: the pointer may be moving
+// into its dropdown. Close only after leaving the entire navigation area.
+if (nav) {
+  nav.addEventListener('pointerleave', () => {
+    if (hoverNavigation.matches) closeNavigation();
+  });
+}
+
+// On touch devices, tapping elsewhere closes any open dropdown.
+document.addEventListener('pointerdown', (event) => {
+  if (hoverNavigation.matches || !nav || nav.contains(event.target)) return;
+  closeNavigation();
+});
