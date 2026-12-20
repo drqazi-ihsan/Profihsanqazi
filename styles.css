@@ -542,3 +542,8 @@ footer#page-bottom > #contact > p{margin-left:auto;margin-right:auto}
 @media(prefers-reduced-motion:reduce){
   .top nav .news-group > summary .news-nav-icon{animation:none}
 }
+
+
+/* Profile portrait: remove the decorative offset panel/shadow and keep the photo cleanly aligned. */
+.hero .portrait{background:transparent;box-shadow:none;}
+.hero .portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;}
