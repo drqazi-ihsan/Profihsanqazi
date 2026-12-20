@@ -351,3 +351,9 @@ html{scroll-behavior:smooth}
   footer#page-bottom{padding:22px 60px 22px 18px}
   .page-jump-up{right:14px}
 }
+
+/* Unnumbered footer navigation above Contacts */
+.footer-nav{display:flex;justify-content:center;align-items:center;gap:34px;flex-wrap:wrap;padding:18px 7%;background:var(--teal)}
+.footer-nav a{font:700 13px Arial,sans-serif;letter-spacing:.3px;color:#fff;text-decoration:none}
+.footer-nav a:hover{color:#e4c78d}
+@media(max-width:760px){.footer-nav{gap:18px;padding:16px 8%}.footer-nav a{font-size:12px}}
