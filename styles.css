@@ -106,3 +106,67 @@
   .top .nav-group .dropdown{top:100% !important}
   .top .nav-group{padding-bottom:0}
 }
+
+
+/* Android/touch navigation: show expandable menus in the normal page flow.
+   This avoids dropdown clipping caused by horizontal overflow containers. */
+@media (max-width:760px) and (hover:none) and (pointer:coarse) {
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    overflow: visible;
+  }
+  .top nav {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow: visible;
+    white-space: normal;
+    padding: 4px 0;
+  }
+  .top nav .nav-group {
+    width: 100%;
+    flex: 0 0 auto;
+    padding: 0;
+  }
+  .top nav .nav-group summary {
+    display: block;
+    width: 100%;
+    padding: 9px 0;
+    white-space: normal;
+    touch-action: manipulation;
+  }
+  .top nav .nav-group .dropdown {
+    position: static !important;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    margin: 4px 0 8px;
+    padding: 5px 0;
+    box-shadow: none;
+    border-top: 2px solid var(--gold);
+    background: #f7faf8;
+  }
+  .top nav .nav-group:not([open]) .dropdown {
+    display: none;
+  }
+  .top nav .nav-group .dropdown a {
+    white-space: normal;
+    padding: 10px 14px;
+  }
+  .top nav .nav-contact {
+    display: block;
+    padding: 9px 0;
+  }
+  .top nav .hec-logo {
+    align-self: flex-start;
+    margin: 4px 0;
+  }
+}
