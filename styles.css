@@ -523,17 +523,22 @@ footer#page-bottom > #contact > p{margin-left:auto;margin-right:auto}
 
 
 
-/* Prominent continuous attention effect on the News & Updates text itself. */
-.top nav .news-group > summary{
-  color:#f2d18a !important;
-  font-weight:900 !important;
-  text-shadow:0 0 7px rgba(242,209,138,.35);
-  animation:newsTextPulse 1.25s ease-in-out infinite;
+
+
+/* Bright, gently animated announcement megaphone for News & Updates. */
+.top nav .news-group > summary .news-nav-icon{
+  display:inline-block;
+  margin-right:5px;
+  font-size:1.18em;
+  line-height:1;
+  transform-origin:60% 60%;
+  filter:drop-shadow(0 0 4px rgba(255,205,70,.8));
+  animation:newsMegaphonePulse 1.05s ease-in-out infinite;
 }
-@keyframes newsTextPulse{
-  0%,100%{opacity:1;text-shadow:0 0 3px rgba(242,209,138,.25)}
-  50%{opacity:.78;text-shadow:0 0 12px rgba(242,209,138,.95)}
+@keyframes newsMegaphonePulse{
+  0%,100%{transform:scale(1) rotate(-5deg);filter:drop-shadow(0 0 3px rgba(255,205,70,.65))}
+  50%{transform:scale(1.28) rotate(5deg);filter:drop-shadow(0 0 9px rgba(255,205,70,1))}
 }
 @media(prefers-reduced-motion:reduce){
-  .top nav .news-group > summary{animation:none}
+  .top nav .news-group > summary .news-nav-icon{animation:none}
 }
