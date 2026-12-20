@@ -508,3 +508,14 @@ footer#page-bottom > #contact > a{
 }
 footer#page-bottom > #contact > p.eyebrow{margin-left:auto;margin-right:auto}
 footer#page-bottom > #contact > p{margin-left:auto;margin-right:auto}
+
+
+/* Unified Pakistan and global academic opportunities feed */
+.news-intro{max-width:900px;margin:0 0 22px;color:var(--muted,#52616b);line-height:1.7}
+.news-feed{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.news-feed>li{padding:20px 0;border-bottom:1px solid rgba(30,55,70,.16);line-height:1.75}
+.news-feed>li:first-child{border-top:1px solid rgba(30,55,70,.16)}
+.news-feed>li strong{display:inline;font-size:1.04em;color:var(--navy)}
+.news-feed>li a{display:inline-block;margin-top:5px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.news-tag{display:block;margin:0 0 6px;color:var(--teal);font:700 11px/1.4 Arial,sans-serif;letter-spacing:.09em}
+.news-note{margin:22px 0 0;font-size:.9em;line-height:1.65;color:var(--muted,#52616b)}
