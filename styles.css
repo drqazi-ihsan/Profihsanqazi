@@ -78,3 +78,15 @@
 .news-category .news-note{border-top:1px solid #e6ece8;padding-top:12px;color:var(--teal);font-size:13px}
 .news-disclaimer{font-size:13px;color:var(--muted);font-style:italic}
 @media(max-width:760px){.news-categories{grid-template-columns:1fr}.news-category{padding:21px}}
+
+
+/* Header alignment: anchor the university monogram and name; let navigation use the remaining width. */
+.top{padding-left:4%;padding-right:4%;justify-content:flex-start;gap:18px}
+.brand-lockup{flex:0 0 auto;min-width:max-content}
+.brand-lockup .brand{white-space:nowrap}
+.top nav{flex:1 1 auto;min-width:0;margin-left:auto;justify-content:flex-end;gap:clamp(8px,1.1vw,15px)}
+.top nav .nav-group summary,.top nav .nav-contact{font-size:11px;letter-spacing:.15px}
+.top nav .hec-logo{width:26px;height:26px;margin-left:0;flex:0 0 26px}
+@media(min-width:981px){.top{flex-wrap:nowrap}.top nav{flex-wrap:nowrap}}
+@media(max-width:980px){.top{align-items:flex-start}.brand-lockup{min-width:0}.top nav{justify-content:flex-start;margin-left:0}}
+@media(max-width:760px){.top{padding-left:5%;padding-right:5%}.top nav{flex:0 0 auto;justify-content:flex-start}.top nav .hec-logo{width:26px;height:26px;flex-basis:26px}}
