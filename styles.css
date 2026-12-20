@@ -32,3 +32,7 @@
 
 /* News & Updates navigation */
 .news-group summary{display:flex;align-items:center;gap:6px}.news-nav-icon{font-size:17px;line-height:1;color:#fff}.news-group .dropdown a span{display:inline-block;width:20px;color:var(--teal);font-size:15px}.news-group .dropdown a{display:flex;align-items:center;gap:5px}
+
+/* Keep university monogram beside the name and the HEC monogram compact at the far right of the navigation band. */
+.brand-lockup{display:flex;align-items:center;gap:10px}.brand-logo{width:44px;height:44px;object-fit:contain}.hec-logo{width:30px;height:30px;object-fit:contain;flex-shrink:0;margin-left:4px}
+@media(max-width:760px){.brand-logo{width:38px;height:38px}.hec-logo{width:26px;height:26px}}
