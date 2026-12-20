@@ -418,3 +418,53 @@ footer#page-bottom > #linkages .linkage-cards article h3{margin:0;font-size:15px
  footer#page-bottom > #linkages .linkage-cards article h3{font-size:12px}
 }
 @media(max-width:380px){footer#page-bottom > #linkages .linkage-cards{grid-template-columns:1fr}}
+
+
+/* Networks sits inside the dark-blue footer, below its upper separator and immediately above Contact. */
+footer#page-bottom > #contact #linkages{
+  display:block;
+  background:transparent;
+  color:#dce6e4;
+  padding:22px 0 26px;
+  margin:0 0 22px;
+  border-top:1px solid rgba(220,230,228,.35);
+  border-bottom:1px solid rgba(220,230,228,.35);
+}
+footer#page-bottom > #contact #linkages > .eyebrow{
+  display:inline-block;
+  vertical-align:middle;
+  color:#e4c78d;
+  margin:0 34px 0 0;
+}
+footer#page-bottom > #contact #linkages .linkage-cards{
+  display:inline-grid;
+  vertical-align:middle;
+  width:calc(100% - 140px);
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  margin:0;
+}
+footer#page-bottom > #contact #linkages .linkage-cards article{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:48px;
+  padding:10px 16px;
+  text-align:center;
+  background:rgba(255,255,255,.06);
+  border-top:3px solid var(--gold);
+  box-shadow:none;
+}
+footer#page-bottom > #contact #linkages .linkage-cards article h3{margin:0;font-size:15px}
+footer#page-bottom > #contact #linkages .linkage-cards article h3 a{color:#fff}
+footer#page-bottom > #contact #linkages .linkage-cards article h3 a:hover{color:#e4c78d}
+@media(max-width:760px){
+  footer#page-bottom > #contact #linkages{padding:20px 0 22px;margin-bottom:20px}
+  footer#page-bottom > #contact #linkages > .eyebrow{display:block;margin:0 0 12px}
+  footer#page-bottom > #contact #linkages .linkage-cards{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  footer#page-bottom > #contact #linkages .linkage-cards article{min-height:46px;padding:9px 5px}
+  footer#page-bottom > #contact #linkages .linkage-cards article h3{font-size:12px}
+}
+@media(max-width:380px){
+  footer#page-bottom > #contact #linkages .linkage-cards{grid-template-columns:1fr}
+}
