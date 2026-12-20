@@ -321,3 +321,33 @@
     border-radius: 50% !important;
   }
 }
+
+
+/* Page-end navigation: down control in the header, up control in the footer. */
+.page-jump{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:34px;
+  height:34px;
+  flex:0 0 34px;
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:50%;
+  background:var(--teal);
+  color:#fff;
+  font:700 21px/1 Arial,sans-serif;
+  text-decoration:none;
+  box-shadow:0 2px 8px #102b4020;
+  transition:background .2s ease, transform .2s ease;
+}
+.page-jump:hover{background:var(--navy);color:#fff;transform:translateY(2px)}
+.page-jump-down{margin-left:4px}
+footer#page-bottom{position:relative;padding:24px 64px 24px 24px;scroll-margin-top:12px}
+.page-jump-up{position:absolute;right:18px;top:50%;transform:translateY(-50%)}
+.page-jump-up:hover{transform:translateY(calc(-50% - 2px))}
+html{scroll-behavior:smooth}
+@media(max-width:760px){
+  .top>.page-jump-down{align-self:flex-end;margin:0 0 2px auto}
+  footer#page-bottom{padding:22px 60px 22px 18px}
+  .page-jump-up{right:14px}
+}
