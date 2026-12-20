@@ -55,3 +55,9 @@ document.addEventListener('pointerdown', (event) => {
   if (hoverNavigation.matches || !nav || nav.contains(event.target)) return;
   closeNavigation();
 });
+
+
+// Apply the compact horizontal navigation treatment only on Android devices.
+if (/Android/i.test(navigator.userAgent)) {
+  document.documentElement.classList.add('android-device');
+}
