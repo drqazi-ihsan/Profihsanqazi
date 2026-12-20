@@ -525,19 +525,19 @@ footer#page-bottom > #contact > p{margin-left:auto;margin-right:auto}
 
 
 
-/* Bright, gently animated announcement megaphone for News & Updates. */
+/* Prominent, gently pulsing emergency-beacon symbol for News & Updates. */
 .top nav .news-group > summary .news-nav-icon{
   display:inline-block;
   margin-right:5px;
-  font-size:1.18em;
+  font-size:1.35em;
   line-height:1;
-  transform-origin:60% 60%;
-  filter:drop-shadow(0 0 4px rgba(255,205,70,.8));
-  animation:newsMegaphonePulse 1.05s ease-in-out infinite;
+  transform-origin:50% 55%;
+  filter:drop-shadow(0 0 5px rgba(255,70,55,.95));
+  animation:newsBeaconPulse .9s ease-in-out infinite;
 }
-@keyframes newsMegaphonePulse{
-  0%,100%{transform:scale(1) rotate(-5deg);filter:drop-shadow(0 0 3px rgba(255,205,70,.65))}
-  50%{transform:scale(1.28) rotate(5deg);filter:drop-shadow(0 0 9px rgba(255,205,70,1))}
+@keyframes newsBeaconPulse{
+  0%,100%{transform:scale(1) rotate(-7deg);filter:drop-shadow(0 0 3px rgba(255,70,55,.8))}
+  50%{transform:scale(1.32) rotate(7deg);filter:drop-shadow(0 0 11px rgba(255,70,55,1))}
 }
 @media(prefers-reduced-motion:reduce){
   .top nav .news-group > summary .news-nav-icon{animation:none}
