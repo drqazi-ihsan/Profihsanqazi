@@ -296,16 +296,23 @@
     position: relative !important;
     padding-right: 38px !important;
   }
+  html.android-device .top nav {
+    position: relative !important;
+    padding-right: 42px !important;
+  }
   html.android-device .top nav .hec-logo {
-    position: sticky !important;
-    right: 0 !important;
-    z-index: 5 !important;
+    position: absolute !important;
+    top: 50% !important;
+    right: 2px !important;
+    transform: translateY(-50%) !important;
+    z-index: 20 !important;
     display: block !important;
     width: 28px !important;
     height: 28px !important;
     min-width: 28px !important;
-    flex: 0 0 28px !important;
-    margin-left: auto !important;
+    max-width: 28px !important;
+    flex: none !important;
+    margin: 0 !important;
     padding: 1px !important;
     object-fit: contain !important;
     object-position: center !important;
