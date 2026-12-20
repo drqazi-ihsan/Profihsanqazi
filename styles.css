@@ -468,3 +468,32 @@ footer#page-bottom > #contact #linkages .linkage-cards article h3 a:hover{color:
 @media(max-width:380px){
   footer#page-bottom > #contact #linkages .linkage-cards{grid-template-columns:1fr}
 }
+
+
+/* Keep all three academic network links in one horizontal row, in the requested order. */
+footer#page-bottom > #contact #linkages .linkage-cards{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  width:100%;
+  gap:12px;
+}
+footer#page-bottom > #contact #linkages .linkage-cards article:nth-child(1){order:3}
+footer#page-bottom > #contact #linkages .linkage-cards article:nth-child(2){order:2}
+footer#page-bottom > #contact #linkages .linkage-cards article:nth-child(3){order:1}
+@media(max-width:760px){
+  footer#page-bottom > #contact #linkages .linkage-cards{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    width:100%;
+    gap:8px;
+  }
+  footer#page-bottom > #contact #linkages .linkage-cards article{
+    min-width:0;
+    padding:9px 3px;
+  }
+  footer#page-bottom > #contact #linkages .linkage-cards article h3,
+  footer#page-bottom > #contact #linkages .linkage-cards article h3 a{
+    font-size:clamp(10px,2.8vw,13px);
+    overflow-wrap:anywhere;
+  }
+}
