@@ -391,3 +391,14 @@ footer#page-bottom > .footer-legal{padding-top:14px;padding-bottom:14px}
  footer#page-bottom > #linkages .cards article{padding:14px 16px}
  footer#page-bottom > .footer-legal{padding-top:13px;padding-bottom:13px}
 }
+
+
+/* Place Networks inside the existing dark-blue footer, retaining compact spacing. */
+footer#page-bottom > #linkages{background:var(--navy);color:#dce6e4}
+footer#page-bottom > #linkages .eyebrow{color:#e4c78d}
+footer#page-bottom > #linkages .cards article{background:rgba(255,255,255,.06);border-top-color:var(--gold);box-shadow:none}
+footer#page-bottom > #linkages .cards article h3,
+footer#page-bottom > #linkages .cards article h3 a{color:#fff}
+footer#page-bottom > #linkages .cards article h3 a:hover{color:#e4c78d}
+footer#page-bottom > #contact{padding-top:30px}
+@media(max-width:760px){footer#page-bottom > #contact{padding-top:26px}}
