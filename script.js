@@ -1,125 +1,69 @@
 document.getElementById('year').textContent=new Date().getFullYear();
 
-// Desktop: keep a dropdown open while the pointer is anywhere inside the
-// navigation band, including while moving from its heading into the list.
-const nav = document.querySelector('.top nav');
-const navGroups = nav ? nav.querySelectorAll('details.nav-group') : [];
-const hoverNavigation = window.matchMedia('(hover: hover) and (pointer: fine)');
-
-function closeNavigation(except = null) {
-  navGroups.forEach((group) => {
-    if (group !== except) group.open = false;
-  });
-}
-
-navGroups.forEach((group) => {
-  group.addEventListener('pointerenter', () => {
-    if (!hoverNavigation.matches) return;
-    closeNavigation(group);
-    group.open = true;
-  });
-
-  group.addEventListener('focusin', () => {
-    closeNavigation(group);
-    group.open = true;
-  });
-
-  group.addEventListener('focusout', (event) => {
-    if (!nav || !nav.contains(event.relatedTarget)) {
-      closeNavigation();
-    }
-  });
-
-  const summary = group.querySelector('summary');
-  if (summary) {
-    summary.addEventListener('click', (event) => {
-      if (hoverNavigation.matches) {
-        event.preventDefault();
-        group.open = true;
-      }
-      // On touch devices, leave the native <details> toggle in control.
-    });
-  }
+const nav=document.querySelector('.top nav');
+const navGroups=nav?nav.querySelectorAll('details.nav-group'):[];
+const hoverNavigation=window.matchMedia('(hover: hover) and (pointer: fine)');
+function closeNavigation(except=null){navGroups.forEach(group=>{if(group!==except)group.open=false;});}
+navGroups.forEach(group=>{
+  group.addEventListener('pointerenter',()=>{if(!hoverNavigation.matches)return;closeNavigation(group);group.open=true;});
+  group.addEventListener('focusin',()=>{closeNavigation(group);group.open=true;});
+  group.addEventListener('focusout',event=>{if(!nav||!nav.contains(event.relatedTarget))closeNavigation();});
+  const summary=group.querySelector('summary');
+  if(summary)summary.addEventListener('click',event=>{if(hoverNavigation.matches){event.preventDefault();group.open=true;}});
 });
+if(nav)nav.addEventListener('pointerleave',()=>{if(hoverNavigation.matches)closeNavigation();});
+document.addEventListener('pointerdown',event=>{if(!hoverNavigation.matches&&nav&&!nav.contains(event.target))closeNavigation();});
 
-// Do not close on leaving an individual heading: the pointer may be moving
-// into its dropdown. Close only after leaving the entire navigation area.
-if (nav) {
-  nav.addEventListener('pointerleave', () => {
-    if (hoverNavigation.matches) closeNavigation();
-  });
-}
+if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('android-device');
 
-// On touch devices, tapping elsewhere closes any open dropdown.
-document.addEventListener('pointerdown', (event) => {
-  if (hoverNavigation.matches || !nav || nav.contains(event.target)) return;
-  closeNavigation();
-});
-
-
-// Apply the compact horizontal navigation treatment only on Android devices.
-if (/Android/i.test(navigator.userAgent)) {
-  document.documentElement.classList.add('android-device');
-}
-
-
-// Expand each announcement category independently.
-document.querySelectorAll('.news-more-button').forEach(button => {
-  button.addEventListener('click', () => {
-    const block = button.closest('.news-category-block');
-    if (!block) return;
-    const expanded = block.classList.toggle('expanded');
-    button.textContent = expanded ? button.dataset.less : button.dataset.more;
-    button.setAttribute('aria-expanded', String(expanded));
+document.querySelectorAll('.news-more-button').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const block=button.closest('.news-category-block');
+    if(!block)return;
+    const expanded=block.classList.toggle('expanded');
+    button.textContent=expanded?button.dataset.less:button.dataset.more;
+    button.setAttribute('aria-expanded',String(expanded));
   });
 });
 
-// Render the daily refreshed academic opportunities in separate university and global sections.
-(async function loadAcademicOpportunities() {
-  const universityBox = document.getElementById('uap-automated-news-feed');
-  const globalBox = document.getElementById('global-automated-news-feed');
-  if (!universityBox || !globalBox) return;
-  const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  })[ch]);
-  const render = (box, items, emptyMessage) => {
-    const list = box.parentElement.querySelector('.news-feed');
-    if (!list) return;
-    if (!items.length) {
-      box.innerHTML = '';
-      return;
-    }
-    list.insertAdjacentHTML('beforeend', items.map(item =>
-      '<li><span class="news-tag">' + esc(item.source || 'ACADEMIC OPPORTUNITY') +
-      (item.deadline ? ' · Deadline: ' + esc(item.deadline) : '') +
-      '</span><strong>' + esc(item.title) + '</strong> ' +
-      '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">View ↗</a></li>');
-    box.innerHTML = '';
+// Keep university, Pakistan-wide and international items in their own feeds.
+(async function loadAcademicOpportunities(){
+  const targets={
+    uap:{box:document.getElementById('uap-automated-news-feed'),list:document.querySelector('.news-category-block:not(.local-news-block):not(.global-news-block) .news-feed')},
+    local:{box:document.getElementById('local-automated-news-feed'),list:document.querySelector('.local-news-block .news-feed')},
+    global:{box:document.getElementById('global-automated-news-feed'),list:document.querySelector('.global-news-block .news-feed')}
   };
-  try {
-    const response = await fetch('news-feed.json?updated=' + Date.now(), {cache:'no-store'});
-    if (!response.ok) throw new Error('Feed unavailable');
-    const data = await response.json();
-    const today = new Date(); today.setHours(0,0,0,0);
-    const current = (Array.isArray(data.items) ? data.items : []).filter(item => {
-      if (!item.deadline) return true;
-      const deadline = new Date(item.deadline + 'T23:59:59');
-      return !Number.isNaN(deadline.getTime()) && deadline >= today;
+  if(Object.values(targets).some(x=>!x.box||!x.list))return;
+  const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  try{
+    const response=await fetch('news-feed.json?updated='+Date.now(),{cache:'no-store'});
+    if(!response.ok)throw new Error('Feed unavailable');
+    const data=await response.json();
+    const today=new Date();today.setHours(0,0,0,0);
+    const current=(Array.isArray(data.items)?data.items:[]).filter(item=>{
+      if(!item.deadline)return true;
+      const deadline=new Date(item.deadline+'T23:59:59');
+      return !Number.isNaN(deadline.getTime())&&deadline>=today;
     });
-    const universityItems = current.filter(item =>
-      /^(UAP Peshawar|University of Agriculture Peshawar)$/i.test(item.category || '') ||
-      /aup\.edu\.pk/i.test(item.url || '')
-    );
-    const globalItems = current.filter(item => !universityItems.includes(item));
-    render(universityBox, universityItems, 'No additional university announcements are available in the automatic feed right now.');
-    render(globalBox, globalItems, 'No newly collected global or Pakistan-wide opportunities are available right now.');
-    if (data.updated) {
-      const stamp = '<p class="news-feed-status">Feed last refreshed: ' + esc(new Date(data.updated).toLocaleString()) + ' · Confirm details with the original provider.</p>';
-      globalBox.insertAdjacentHTML('beforeend', stamp);
+    const category=item=>{
+      const value=String(item.category||'').toLowerCase();
+      const url=String(item.url||'').toLowerCase();
+      if(/^(aup peshawar|university of agriculture peshawar)$/.test(value)||/aup\.edu\.pk/.test(url))return 'uap';
+      if(/global|international|overseas|worldwide/.test(value))return 'global';
+      return 'local';
+    };
+    for(const key of Object.keys(targets)){
+      const {box,list}=targets[key];
+      const items=current.filter(item=>category(item)===key).slice(0,3);
+      if(items.length){
+        list.insertAdjacentHTML('beforeend',items.map(item=>{
+          const deadline=item.deadline?' · Deadline: '+esc(item.deadline):'';
+          return '<li><span class="news-tag">'+esc(item.source||'ACADEMIC OPPORTUNITY')+deadline+'</span><strong>'+esc(item.title)+'</strong> · <a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">View ↗</a></li>';
+        }).join(''));
+      }
+      box.innerHTML='';
     }
-  } catch (error) {
-    const message = '<p class="news-feed-status">The automatic feed is temporarily unavailable. Please use the official links listed in this section.</p>';
-    universityBox.innerHTML = message;
-    globalBox.innerHTML = message;
+  }catch(error){
+    Object.values(targets).forEach(({box})=>{box.innerHTML='';});
   }
 })();
