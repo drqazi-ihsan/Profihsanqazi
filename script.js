@@ -63,6 +63,17 @@ if (/Android/i.test(navigator.userAgent)) {
 }
 
 
+// Expand each announcement category independently.
+document.querySelectorAll('.news-more-button').forEach(button => {
+  button.addEventListener('click', () => {
+    const block = button.closest('.news-category-block');
+    if (!block) return;
+    const expanded = block.classList.toggle('expanded');
+    button.textContent = expanded ? button.dataset.less : button.dataset.more;
+    button.setAttribute('aria-expanded', String(expanded));
+  });
+});
+
 // Render the daily refreshed academic opportunities in separate university and global sections.
 (async function loadAcademicOpportunities() {
   const universityBox = document.getElementById('uap-automated-news-feed');
@@ -72,18 +83,21 @@ if (/Android/i.test(navigator.userAgent)) {
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   })[ch]);
   const render = (box, items, emptyMessage) => {
+    const list = box.parentElement.querySelector('.news-feed');
+    if (!list) return;
     if (!items.length) {
-      box.innerHTML = '<p class="news-feed-status">' + esc(emptyMessage) + '</p>';
+      box.innerHTML = '';
       return;
     }
-    box.innerHTML = '<ul class="auto-news-list">' + items.map(item =>
-      '<li><span class="auto-news-meta">' + esc(item.source || 'Source') +
+    list.insertAdjacentHTML('beforeend', items.map(item =>
+      '<li><span class="news-tag">' + esc(item.source || 'ACADEMIC OPPORTUNITY') +
       (item.published ? ' · ' + esc(item.published) : '') +
       (item.deadline ? ' · Deadline: ' + esc(item.deadline) : '') +
-      '</span><strong>' + esc(item.title) + '</strong>' +
-      (item.summary ? '<p>' + esc(item.summary) + '</p>' : '') +
+      '</span><strong>' + esc(item.title) + '</strong><br>' +
+      (item.summary ? esc(item.summary) + '<br>' : '') +
       '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">View original announcement ↗</a></li>'
-    ).join('') + '</ul>';
+    ).join(''));
+    box.innerHTML = '';
   };
   try {
     const response = await fetch('news-feed.json?updated=' + Date.now(), {cache:'no-store'});
