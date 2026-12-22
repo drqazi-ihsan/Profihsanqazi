@@ -569,3 +569,15 @@ footer#page-bottom > #contact > p{margin-left:auto;margin-right:auto}
   object-fit:cover !important;
   object-position:center !important;
 }
+
+
+/* Automatically refreshed academic opportunities */
+#automated-news-feed{margin-top:28px}
+#automated-news-feed h3{font-size:20px;margin:28px 0 14px}
+#automated-news-feed .auto-news-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+#automated-news-feed .auto-news-list li{background:#fff;border-left:3px solid var(--teal);padding:17px 20px;box-shadow:0 4px 18px #102b400c}
+#automated-news-feed .auto-news-meta{display:block;font:700 10px Arial,sans-serif;letter-spacing:1px;color:var(--teal);margin-bottom:6px;text-transform:uppercase}
+#automated-news-feed strong{color:var(--navy);font:600 16px Arial,sans-serif}
+#automated-news-feed p{font-size:14px;margin:7px 0;color:var(--muted)}
+#automated-news-feed a{font:700 13px Arial,sans-serif;color:var(--teal)}
+#automated-news-feed .news-feed-status{font-size:13px;color:var(--muted);font-style:italic}
