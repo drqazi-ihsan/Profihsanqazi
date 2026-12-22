@@ -63,41 +63,52 @@ if (/Android/i.test(navigator.userAgent)) {
 }
 
 
-// Render the daily refreshed academic opportunities feed.
+// Render the daily refreshed academic opportunities in separate university and global sections.
 (async function loadAcademicOpportunities() {
-  const container = document.getElementById('automated-news-feed');
-  if (!container) return;
+  const universityBox = document.getElementById('uap-automated-news-feed');
+  const globalBox = document.getElementById('global-automated-news-feed');
+  if (!universityBox || !globalBox) return;
   const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   })[ch]);
+  const render = (box, items, emptyMessage) => {
+    if (!items.length) {
+      box.innerHTML = '<p class="news-feed-status">' + esc(emptyMessage) + '</p>';
+      return;
+    }
+    box.innerHTML = '<ul class="auto-news-list">' + items.map(item =>
+      '<li><span class="auto-news-meta">' + esc(item.source || 'Source') +
+      (item.published ? ' · ' + esc(item.published) : '') +
+      (item.deadline ? ' · Deadline: ' + esc(item.deadline) : '') +
+      '</span><strong>' + esc(item.title) + '</strong>' +
+      (item.summary ? '<p>' + esc(item.summary) + '</p>' : '') +
+      '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">View original announcement ↗</a></li>'
+    ).join('') + '</ul>';
+  };
   try {
     const response = await fetch('news-feed.json?updated=' + Date.now(), {cache:'no-store'});
     if (!response.ok) throw new Error('Feed unavailable');
     const data = await response.json();
-    const items = Array.isArray(data.items) ? data.items : [];
     const today = new Date(); today.setHours(0,0,0,0);
-    const current = items.filter(item => {
+    const current = (Array.isArray(data.items) ? data.items : []).filter(item => {
       if (!item.deadline) return true;
       const deadline = new Date(item.deadline + 'T23:59:59');
       return !Number.isNaN(deadline.getTime()) && deadline >= today;
     });
-    if (!current.length) {
-      container.innerHTML = '<p class="news-feed-status">No newly indexed opportunities are available at present. Please check the official portals listed above.</p>';
-      return;
+    const universityItems = current.filter(item =>
+      /^(UAP Peshawar|University of Agriculture Peshawar)$/i.test(item.category || '') ||
+      /aup\.edu\.pk/i.test(item.url || '')
+    );
+    const globalItems = current.filter(item => !universityItems.includes(item));
+    render(universityBox, universityItems, 'No additional university announcements are available in the automatic feed right now.');
+    render(globalBox, globalItems, 'No newly collected global or Pakistan-wide opportunities are available right now.');
+    if (data.updated) {
+      const stamp = '<p class="news-feed-status">Feed last refreshed: ' + esc(new Date(data.updated).toLocaleString()) + ' · Confirm details with the original provider.</p>';
+      globalBox.insertAdjacentHTML('beforeend', stamp);
     }
-    const groups = [...new Set(current.map(item => item.category || 'Academic opportunities'))];
-    container.innerHTML = '<h3>Latest automatically collected opportunities</h3>' + groups.map(group => {
-      const rows = current.filter(item => (item.category || 'Academic opportunities') === group);
-      return '<section class="auto-news-group"><h4>' + esc(group) + '</h4><ul class="auto-news-list">' +
-        rows.map(item => '<li><span class="auto-news-meta">' + esc(item.source || 'Source') +
-          (item.published ? ' · ' + esc(item.published) : '') +
-          (item.deadline ? ' · Deadline: ' + esc(item.deadline) : '') +
-          '</span><strong>' + esc(item.title) + '</strong>' +
-          (item.summary ? '<p>' + esc(item.summary) + '</p>' : '') +
-          '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">View original announcement ↗</a></li>').join('') +
-        '</ul></section>';
-    }).join('') + (data.updated ? '<p class="news-feed-status">Feed last refreshed: ' + esc(new Date(data.updated).toLocaleString()) + ' · Confirm details with the original provider.</p>' : '');
   } catch (error) {
-    container.innerHTML = '<p class="news-feed-status">The automatic feed is temporarily unavailable. Please use the official opportunity portals listed above.</p>';
+    const message = '<p class="news-feed-status">The automatic feed is temporarily unavailable. Please use the official links listed in this section.</p>';
+    universityBox.innerHTML = message;
+    globalBox.innerHTML = message;
   }
 })();
