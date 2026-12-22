@@ -614,3 +614,28 @@ footer#page-bottom > #contact > p{margin-left:auto;margin-right:auto}
 .news-category-block .news-feed>li{display:list-item}
 .news-category-block .news-feed>li:nth-child(n+4){display:none}
 .news-category-block.expanded .news-feed>li:nth-child(n+4){display:list-item}
+
+
+/* Compact announcement rows: category/date, title and source link on one flowing line. */
+.news-category-block .news-feed>li{
+  padding:11px 0;
+  line-height:1.45;
+  font-size:14px;
+}
+.news-category-block .news-feed>li .news-tag{
+  display:inline;
+  margin:0 8px 0 0;
+  font-size:10px;
+}
+.news-category-block .news-feed>li strong{
+  display:inline;
+  font-size:14px;
+  font-weight:700;
+}
+.news-category-block .news-feed>li a{
+  display:inline;
+  margin:0 0 0 7px;
+  font-size:12px;
+  white-space:nowrap;
+}
+.news-category-block .news-feed>li br{display:none}
