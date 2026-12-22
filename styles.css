@@ -581,3 +581,14 @@ footer#page-bottom > #contact > p{margin-left:auto;margin-right:auto}
 #automated-news-feed p{font-size:14px;margin:7px 0;color:var(--muted)}
 #automated-news-feed a{font:700 13px Arial,sans-serif;color:var(--teal)}
 #automated-news-feed .news-feed-status{font-size:13px;color:var(--muted);font-style:italic}
+
+
+/* News & Updates: clearly separate university announcements from global opportunities. */
+.news-category-block{margin-top:30px;padding:24px 26px;background:rgba(255,255,255,.58);border:1px solid rgba(30,55,70,.12);border-radius:12px}
+.news-category-block.global-news-block{margin-top:24px}
+.news-category-heading{display:flex;align-items:center;gap:10px;margin:0 0 8px;color:var(--navy);font-size:clamp(19px,2.2vw,24px);line-height:1.3}
+.news-category-heading span{font-size:1.1em}
+.news-category-caption{margin:0 0 14px;color:var(--muted,#52616b);font-size:14px;line-height:1.6}
+.news-category-block .news-feed>li:first-child{border-top:1px solid rgba(30,55,70,.16)}
+.news-category-block .news-feed>li:last-child{border-bottom:0}
+@media(max-width:760px){.news-category-block{margin-top:22px;padding:18px 16px}.news-category-heading{font-size:19px}}
