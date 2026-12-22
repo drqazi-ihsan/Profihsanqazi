@@ -91,12 +91,9 @@ document.querySelectorAll('.news-more-button').forEach(button => {
     }
     list.insertAdjacentHTML('beforeend', items.map(item =>
       '<li><span class="news-tag">' + esc(item.source || 'ACADEMIC OPPORTUNITY') +
-      (item.published ? ' · ' + esc(item.published) : '') +
       (item.deadline ? ' · Deadline: ' + esc(item.deadline) : '') +
-      '</span><strong>' + esc(item.title) + '</strong><br>' +
-      (item.summary ? esc(item.summary) + '<br>' : '') +
-      '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">View original announcement ↗</a></li>'
-    ).join(''));
+      '</span><strong>' + esc(item.title) + '</strong> ' +
+      '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">View ↗</a></li>');
     box.innerHTML = '';
   };
   try {
